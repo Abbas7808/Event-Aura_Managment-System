@@ -1,0 +1,15 @@
+{
+  "appId": "com.eventaura.management",
+  "productName": "EventAura Admin",
+  "directories": {
+    "output": "dist_electron"
+  },
+  "files": [
+    "dist/**/*",
+    "main.js"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "public/favicon.ico"
+  }
+}

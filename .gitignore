@@ -1,0 +1,32 @@
+# Generic ignores
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Frontend ignores
+frontend/node_modules/
+frontend/dist/
+frontend/dist_electron/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Backend ignores
+backend/vendor/
+backend/.env
+backend/storage/*.key
+backend/public/storage
+backend/public/hot
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/testing/*
+backend/storage/framework/views/*
+backend/storage/logs/*
+
+# Electron ignores
+frontend/out/
+frontend/dist/

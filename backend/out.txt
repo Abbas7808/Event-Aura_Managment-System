@@ -1,0 +1,227 @@
+C:\xampp\php\php.exe : No 
+composer.lock file 
+present. Updating 
+dependencies to latest 
+instead of installing 
+from lock file. See https:
+//getcomposer.org/install 
+for more information.
+At line:1 char:1
++ C:\xampp\php\php.exe 
+../composer.phar install 
+--no-ansi --no-progress 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (N  
+  o composer.loc...re i   
+ nformation.:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+Loading composer 
+repositories with package 
+information
+Updating dependencies
+Your requirements could 
+not be resolved to an 
+installable set of 
+packages.
+
+  Problem 1
+    - Root composer.json 
+requires 
+laravel/framework ^9.19, 
+found laravel/framework[v9
+.19.0, ..., v9.52.21] but 
+these were not loaded, 
+because they are affected 
+by security advisories 
+("PKSA-8qx3-n5y5-vvnd", 
+"PKSA-w7xr-vk7n-rstm"). 
+Go to https://packagist.or
+g/security-advisories/ to 
+find advisory details. To 
+ignore the advisories, 
+add them to the audit 
+"ignore" config. To turn 
+the feature off entirely, 
+you can set 
+"block-insecure" to false 
+in your "audit" config.
+  Problem 2
+    - Root composer.json 
+requires symfony/process 
+6.0.*, found 
+symfony/process[v6.0.0, 
+..., v6.0.19] but these 
+were not loaded, because 
+they are affected by 
+security advisories 
+("PKSA-wws7-mr54-jsny"). 
+Go to https://packagist.or
+g/security-advisories/ to 
+find advisory details. To 
+ignore the advisories, 
+add them to the audit 
+"ignore" config. To turn 
+the feature off entirely, 
+you can set 
+"block-insecure" to false 
+in your "audit" config.
+  Problem 3
+    - Root composer.json 
+requires 
+symfony/http-foundation 
+6.0.*, found symfony/http-
+foundation[v6.0.0, ..., 
+v6.0.20] but these were 
+not loaded, because they 
+are affected by security 
+advisories 
+("PKSA-365x-2zjk-pt47", 
+"PKSA-b35n-565h-rs4q"). 
+Go to https://packagist.or
+g/security-advisories/ to 
+find advisory details. To 
+ignore the advisories, 
+add them to the audit 
+"ignore" config. To turn 
+the feature off entirely, 
+you can set 
+"block-insecure" to false 
+in your "audit" config.
+  Problem 4
+    - Root composer.json 
+requires 
+symfony/http-kernel 6.0.* 
+-> satisfiable by symfony/
+http-kernel[v6.0.20].
+    - symfony/http-kernel 
+v6.0.20 requires 
+symfony/http-foundation 
+^5.4|^6.0 -> found symfony
+/http-foundation[v5.4.0, 
+..., v5.4.50, v6.0.0, 
+..., v6.4.35] but these 
+were not loaded, because 
+they are affected by 
+security advisories 
+("PKSA-365x-2zjk-pt47", 
+"PKSA-b35n-565h-rs4q"). 
+Go to https://packagist.or
+g/security-advisories/ to 
+find advisory details. To 
+ignore the advisories, 
+add them to the audit 
+"ignore" config. To turn 
+the feature off entirely, 
+you can set 
+"block-insecure" to false 
+in your "audit" config.
+  Problem 5
+    - Root composer.json 
+requires laravel/sanctum 
+^2.15 -> satisfiable by 
+laravel/sanctum[v2.15.0, 
+v2.15.1].
+    - illuminate/console[v
+6.0.0, ..., v6.19.1] 
+require php ^7.2 -> your 
+php version (8.0.30) does 
+not satisfy that 
+requirement.
+    - illuminate/console[v
+6.20.0, ..., v6.20.44] 
+require symfony/console 
+^4.3.4 -> found 
+symfony/console[v4.3.4, 
+..., v4.4.49] but it 
+conflicts with your root 
+composer.json require 
+(6.0.*).
+    - illuminate/console[v
+7.0.0, ..., v7.28.4] 
+require php ^7.2.5 -> 
+your php version (8.0.30) 
+does not satisfy that 
+requirement.
+    - illuminate/console[v
+7.29.0, ..., v7.30.6] 
+require symfony/console 
+^5.0 -> found 
+symfony/console[v5.0.0, 
+..., v5.4.47] but it 
+conflicts with your root 
+composer.json require 
+(6.0.*).
+    - illuminate/console[v
+8.0.0, ..., v8.11.2] 
+require php ^7.3 -> your 
+php version (8.0.30) does 
+not satisfy that 
+requirement.
+    - illuminate/console[v
+8.12.0, ..., v8.18.0] 
+require symfony/console 
+^5.1 -> found 
+symfony/console[v5.1.0, 
+..., v5.4.47] but it 
+conflicts with your root 
+composer.json require 
+(6.0.*).
+    - illuminate/console[v
+8.18.1, ..., v8.73.2] 
+require symfony/console 
+^5.1.4 -> found 
+symfony/console[v5.1.4, 
+..., v5.4.47] but it 
+conflicts with your root 
+composer.json require 
+(6.0.*).
+    - illuminate/console[v
+8.74.0, ..., v8.83.27] 
+require symfony/console 
+^5.4 -> found 
+symfony/console[v5.4.0, 
+..., v5.4.47] but it 
+conflicts with your root 
+composer.json require 
+(6.0.*).
+    - illuminate/console[v
+9.0.0, ..., v9.52.16] 
+require symfony/process 
+^6.0 -> found 
+symfony/process[v6.0.0, 
+..., v6.4.33] but these 
+were not loaded, because 
+they are affected by 
+security advisories 
+("PKSA-rkkf-636k-qjb3", 
+"PKSA-wws7-mr54-jsny"). 
+Go to https://packagist.or
+g/security-advisories/ to 
+find advisory details. To 
+ignore the advisories, 
+add them to the audit 
+"ignore" config. To turn 
+the feature off entirely, 
+you can set 
+"block-insecure" to false 
+in your "audit" config.
+    - 
+laravel/sanctum[v2.15.0, 
+..., v2.15.1] require 
+illuminate/console 
+^6.9|^7.0|^8.0|^9.0 -> 
+satisfiable by illuminate/
+console[v6.10.0, ..., 
+v6.20.44, v7.0.0, ..., 
+v7.30.6, v8.0.0, ..., 
+v8.83.27, v9.0.0, ..., 
+v9.52.16].
+

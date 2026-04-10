@@ -7,201 +7,270 @@ use App\Models\Hall;
 use App\Models\Customer;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Carbon\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        // ========= REAL WEDDING HALLS - PESHAWAR =========
+        // 1. Create Admin User
+        User::updateOrCreate(
+            ['email' => 'admin@eventaura.com'],
+            [
+                'name' => 'System Admin',
+                'password' => Hash::make('admin123'),
+            ]
+        );
+
+        // 2. ========= REAL WEDDING HALLS - KPK, ISLAMABAD & PUNJAB =========
         $halls = [
+            // Peshawar
             [
                 'name' => 'Pearl Continental Marquee',
                 'location' => 'Khyber Road, Peshawar Cantt',
+                'city' => 'Peshawar',
+                'latitude' => 34.012,
+                'longitude' => 71.558,
                 'capacity' => 1200,
                 'base_price' => 550000,
                 'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 34.0123,
-                'longitude' => 71.5785,
-                'city' => 'Peshawar',
-                'description' => 'Peshawar\'s most prestigious wedding venue with world-class banquet halls, crystal chandeliers, and 5-star catering. The gold-standard for Pashtun weddings.',
+                'description' => 'Peshawar\'s most prestigious wedding venue with world-class banquet halls.',
                 'phone' => '+92-91-2765432',
                 'rating' => 4.8,
+                'silver_decor_price' => 70000,
+                'gold_decor_price' => 150000,
+                'vip_decor_price' => 300000,
+                'catering_per_head' => 2500,
+                'lighting_price' => 40000,
             ],
             [
                 'name' => 'Nishtar Hall',
-                'location' => 'Nishtar Abad, University Road, Peshawar',
+                'location' => 'University Road, Peshawar',
+                'city' => 'Peshawar',
+                'latitude' => 34.018,
+                'longitude' => 71.562,
                 'capacity' => 2000,
                 'base_price' => 350000,
                 'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 34.0082,
-                'longitude' => 71.5786,
-                'city' => 'Peshawar',
-                'description' => 'Iconic government-owned convention hall and one of the largest indoor venues in KPK. Ideal for grand Pashtun wedding celebrations with massive capacity.',
+                'description' => 'Iconic convention hall and one of the largest indoor venues in KPK.',
                 'phone' => '+92-91-9216789',
                 'rating' => 4.2,
+                'silver_decor_price' => 50000,
+                'gold_decor_price' => 100000,
+                'vip_decor_price' => 200000,
+                'catering_per_head' => 1200,
+                'lighting_price' => 30000,
             ],
             [
                 'name' => 'Rose Palace Marquee',
-                'location' => 'GT Road, Hayatabad Phase 7, Peshawar',
-                'capacity' => 800,
-                'base_price' => 280000,
-                'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 33.9950,
-                'longitude' => 71.4920,
+                'location' => 'Hayatabad, Peshawar',
                 'city' => 'Peshawar',
-                'description' => 'A beautifully decorated marquee in heart of Hayatabad known for elegant floral arrangements, premium sound system, and traditional Pashtun hospitality.',
+                'latitude' => 33.982,
+                'longitude' => 71.442,
+                'capacity' => 800,
+                'base_price' => 450000,
+                'status' => 'active',
+                'description' => 'Elegant floral setups and modern marquee vibes.',
                 'phone' => '+92-91-5821234',
                 'rating' => 4.5,
+                'silver_decor_price' => 60000,
+                'gold_decor_price' => 120000,
+                'vip_decor_price' => 250000,
+                'catering_per_head' => 1800,
+                'lighting_price' => 50000,
             ],
+            // Islamabad
             [
-                'name' => 'Marhaba Banquet Hall',
-                'location' => 'Ring Road, Near Chamkani, Peshawar',
-                'capacity' => 600,
-                'base_price' => 200000,
+                'name' => 'Aura Grande Complex',
+                'location' => 'E-11/4, Islamabad',
+                'city' => 'Islamabad',
+                'latitude' => 33.705,
+                'longitude' => 72.978,
+                'capacity' => 1500,
+                'base_price' => 800000,
                 'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 34.0165,
-                'longitude' => 71.6520,
-                'city' => 'Peshawar',
-                'description' => 'Modern banquet hall with affordable pricing and quality catering. Popular choice for middle-class families seeking elegance on a budget.',
-                'phone' => '+92-91-2561890',
-                'rating' => 4.0,
+                'description' => 'Luxury wedding complex in the heart of Islamabad.',
+                'phone' => '+92-51-2223344',
+                'rating' => 4.9,
+                'silver_decor_price' => 100000,
+                'gold_decor_price' => 250000,
+                'vip_decor_price' => 500000,
+                'catering_per_head' => 3500,
+                'lighting_price' => 100000,
             ],
             [
-                'name' => 'Grand Taj Marquee',
-                'location' => 'Warsak Road, Peshawar',
+                'name' => 'Serena Marquee',
+                'location' => 'G-5, Islamabad',
+                'city' => 'Islamabad',
+                'latitude' => 33.725,
+                'longitude' => 73.098,
                 'capacity' => 1000,
-                'base_price' => 400000,
+                'base_price' => 1200000,
                 'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 34.0310,
-                'longitude' => 71.5480,
-                'city' => 'Peshawar',
-                'description' => 'Premium wedding venue with Mughal-inspired architecture, garden area for outdoor events, and a dedicated bridal suite. Expert in handling Barat and Walima.',
-                'phone' => '+92-91-2891567',
-                'rating' => 4.6,
+                'description' => 'The peak of luxury in the capital.',
+                'phone' => '+92-51-111133133',
+                'rating' => 5.0,
+                'silver_decor_price' => 150000,
+                'gold_decor_price' => 350000,
+                'vip_decor_price' => 700000,
+                'catering_per_head' => 4500,
+                'lighting_price' => 150000,
             ],
-
-            // ========= REAL WEDDING HALLS - KOHAT =========
+            // Lahore
             [
-                'name' => 'Royal Palace Marquee',
-                'location' => 'Hangu Road, Kohat City',
-                'capacity' => 700,
-                'base_price' => 180000,
+                'name' => 'Royal Palm Golf & Country Club',
+                'location' => 'Canal Bank Road, Lahore',
+                'city' => 'Lahore',
+                'latitude' => 31.565,
+                'longitude' => 74.378,
+                'capacity' => 1500,
+                'base_price' => 1500000,
                 'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 33.5890,
-                'longitude' => 71.4426,
-                'city' => 'Kohat',
-                'description' => 'Kohat\'s top wedding venue with royal-themed decor, spacious parking, and traditional Pashtun food. Perfect for grand family celebrations.',
-                'phone' => '+92-922-5129876',
-                'rating' => 4.4,
-            ],
-            [
-                'name' => 'Grand Marquee Kohat',
-                'location' => 'KDA Scheme, Main Kohat Road',
-                'capacity' => 500,
-                'base_price' => 150000,
-                'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 33.5850,
-                'longitude' => 71.4390,
-                'city' => 'Kohat',
-                'description' => 'Affordable yet elegant wedding hall with modern lighting, sound system, and in-house catering specializing in Chapli Kebab and local delicacies.',
-                'phone' => '+92-922-5143210',
-                'rating' => 4.1,
+                'description' => 'Exclusive venue with stunning views.',
+                'phone' => '+92-42-111602602',
+                'rating' => 4.9,
+                'silver_decor_price' => 200000,
+                'gold_decor_price' => 400000,
+                'vip_decor_price' => 800000,
+                'catering_per_head' => 5000,
+                'lighting_price' => 200000,
             ],
             [
-                'name' => 'Al-Noor Banquet Hall',
-                'location' => 'Rawalpindi Road, Kohat',
-                'capacity' => 400,
-                'base_price' => 120000,
+                'name' => 'PC Hotel - Crystal Hall',
+                'location' => 'Mall Road, Lahore',
+                'city' => 'Lahore',
+                'latitude' => 31.554,
+                'longitude' => 74.331,
+                'capacity' => 800,
+                'base_price' => 900000,
                 'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 33.5870,
-                'longitude' => 71.4500,
-                'city' => 'Kohat',
-                'description' => 'Beautiful banquet hall with Islamic-themed decor and separate arrangements for men and women. Known for excellent service and traditional hospitality.',
-                'phone' => '+92-922-5198765',
-                'rating' => 4.3,
-            ],
-            [
-                'name' => 'Kohat Continental',
-                'location' => 'Jarma Road, Kohat Cantt',
-                'capacity' => 600,
-                'base_price' => 220000,
-                'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 33.5910,
-                'longitude' => 71.4480,
-                'city' => 'Kohat',
-                'description' => 'Premium venue near the Cantonment area offering a mix of modern and traditional ambiance. Features outdoor lawn and indoor climate-controlled hall.',
-                'phone' => '+92-922-5156789',
-                'rating' => 4.5,
-            ],
-            [
-                'name' => 'Diamond Marquee',
-                'location' => 'Bannu Road, Kohat',
-                'capacity' => 350,
-                'base_price' => 100000,
-                'status' => 'active',
-                'images' => json_encode([]),
-                'latitude' => 33.5830,
-                'longitude' => 71.4350,
-                'city' => 'Kohat',
-                'description' => 'Budget-friendly wedding hall with clean facilities and good food. Ideal for small to medium-sized family gatherings and Mehndi events.',
-                'phone' => '+92-922-5187654',
-                'rating' => 3.9,
-            ],
+                'description' => 'Classic elegance for grand weddings.',
+                'phone' => '+92-42-36360210',
+                'rating' => 4.7,
+                'silver_decor_price' => 100000,
+                'gold_decor_price' => 250000,
+                'vip_decor_price' => 450000,
+                'catering_per_head' => 3800,
+                'lighting_price' => 80000,
+            ]
         ];
 
-        foreach ($halls as $hall) {
-            Hall::create($hall);
+        foreach ($halls as $hallData) {
+            Hall::updateOrCreate(['name' => $hallData['name']], $hallData);
         }
 
-        // Seed Customers
-        $customers = [
-            ['name' => 'Khan Wali Muhammad', 'phone' => '+923001234567', 'cnic' => '42201-1234567-1', 'email' => 'wali.khan@example.com'],
-            ['name' => 'Sara Afridi', 'phone' => '+923217654321', 'cnic' => '35201-7654321-2', 'email' => 'sara.afridi@example.com'],
-            ['name' => 'Zaid Khattak', 'phone' => '+923339988776', 'cnic' => '17301-9988776-3', 'email' => 'zaid.khattak@example.com'],
-            ['name' => 'Ayesha Bangash', 'phone' => '+923455544332', 'cnic' => '61101-5544332-4', 'email' => 'ayesha.bangash@example.com'],
-            ['name' => 'Pashtun Khan', 'phone' => '+923009876543', 'cnic' => '42201-9876543-5', 'email' => 'pashtun.khan@example.com'],
-            ['name' => 'Fatima Yousafzai', 'phone' => '+923121234567', 'cnic' => '35201-1234567-6', 'email' => 'fatima.y@example.com'],
+        // 3. Seed Customers
+        $customerNames = [
+            'Waqas Khan', 'Asad Ali', 'Zaid Afridi', 'Hamza Abbasi', 'Bilal Shah', 
+            'Ayesha Khan', 'Fatima Bibi', 'Saima Jan', 'Irfan Khattak', 'Salman Khan',
+            'Nadia Ahmed', 'Omar Farooq', 'Sami Ullah', 'Rizwan Ahmed', 'Usman Ghani',
+            'Faisal Javed', 'Zubair Mallick', 'Hassan Raza', 'Mehak Ali', 'Kiran Sheikh'
         ];
 
-        foreach ($customers as $customer) {
-            Customer::create($customer);
+        foreach ($customerNames as $name) {
+            Customer::updateOrCreate(
+                ['email' => strtolower(str_replace(' ', '.', $name)) . '@example.com'],
+                [
+                    'name' => $name,
+                    'phone' => '+923' . rand(0, 4) . rand(1000000, 9999999),
+                    'cnic' => '42201-' . rand(1000000, 9999999) . '-' . rand(1, 9),
+                    'is_vip' => (rand(1, 5) == 1),
+                ]
+            );
         }
 
-        // Seed Bookings
-        $bookings = [
-            ['customer_id' => 1, 'hall_id' => 1, 'event_type' => 'Barat', 'event_date' => '2026-05-12', 'guest_count' => 800, 'total_price' => 550000, 'advance_paid' => 250000, 'status' => 'confirmed'],
-            ['customer_id' => 2, 'hall_id' => 6, 'event_type' => 'Walima', 'event_date' => '2026-05-15', 'guest_count' => 500, 'total_price' => 180000, 'advance_paid' => 50000, 'status' => 'pending'],
-            ['customer_id' => 3, 'hall_id' => 3, 'event_type' => 'Mehndi', 'event_date' => '2026-05-18', 'guest_count' => 300, 'total_price' => 150000, 'advance_paid' => 80000, 'status' => 'confirmed'],
-            ['customer_id' => 4, 'hall_id' => 8, 'event_type' => 'Barat', 'event_date' => '2026-06-20', 'guest_count' => 350, 'total_price' => 120000, 'advance_paid' => 30000, 'status' => 'pending'],
-            ['customer_id' => 5, 'hall_id' => 5, 'event_type' => 'Walima', 'event_date' => '2026-06-25', 'guest_count' => 700, 'total_price' => 400000, 'advance_paid' => 200000, 'status' => 'confirmed'],
-            ['customer_id' => 6, 'hall_id' => 9, 'event_type' => 'Mehndi', 'event_date' => '2026-07-01', 'guest_count' => 400, 'total_price' => 220000, 'advance_paid' => 100000, 'status' => 'confirmed'],
-        ];
+        // 4. Seed Bookings (Strategic Distribution for Better Dashboard Charts)
+        $halls_db = Hall::all();
+        $customers_db = Customer::all();
+        $eventTypes = ['Barat', 'Walima', 'Mehndi', 'Nikah', 'Engagement'];
+        $packages = ['Silver', 'Gold', 'VIP'];
+        $durations = ['Morning', 'Evening', 'Full Day'];
 
-        foreach ($bookings as $booking) {
-            Booking::create($booking);
-        }
+        // Add 100 bookings across current year to make charts look great
+        // We ensure more bookings in recent months for "Active" feeling
+        for ($i = 0; $i < 100; $i++) {
+            $hall = $halls_db->random();
+            $customer = $customers_db->random();
+            
+            // Random date between 9 months ago and 3 months from now
+            $date = Carbon::now()->subMonths(9)->addDays(rand(0, 360));
+            $isPast = $date < Carbon::now();
+            
+            // Booking logic
+            if ($isPast) {
+                $status = (rand(1, 10) > 2) ? 'completed' : 'cancelled';
+            } else {
+                $status = (rand(1, 3) == 1) ? 'pending' : (rand(1, 4) == 1 ? 'cancelled' : 'confirmed');
+            }
 
-        // Seed Payments
-        $payments = [
-            ['booking_id' => 1, 'amount' => 250000, 'payment_method' => 'Bank Transfer', 'type' => 'advance', 'status' => 'completed'],
-            ['booking_id' => 2, 'amount' => 50000, 'payment_method' => 'Cash', 'type' => 'advance', 'status' => 'completed'],
-            ['booking_id' => 3, 'amount' => 80000, 'payment_method' => 'JazzCash', 'type' => 'advance', 'status' => 'completed'],
-            ['booking_id' => 4, 'amount' => 30000, 'payment_method' => 'Easypaisa', 'type' => 'advance', 'status' => 'completed'],
-            ['booking_id' => 5, 'amount' => 200000, 'payment_method' => 'Bank Transfer', 'type' => 'advance', 'status' => 'completed'],
-            ['booking_id' => 6, 'amount' => 100000, 'payment_method' => 'Cash', 'type' => 'advance', 'status' => 'completed'],
-        ];
+            $guests = rand(100, (int)$hall->capacity);
+            $package = $packages[array_rand($packages)];
+            
+            $decorPrice = 0;
+            if ($package == 'Silver') $decorPrice = $hall->silver_decor_price ?? 50000;
+            if ($package == 'Gold') $decorPrice = $hall->gold_decor_price ?? 100000;
+            if ($package == 'VIP') $decorPrice = $hall->vip_decor_price ?? 200000;
 
-        foreach ($payments as $payment) {
-            Payment::create($payment);
+            $hasCatering = (rand(1, 5) > 1); // 80% have catering
+            $cateringPrice = $hasCatering ? ($guests * ($hall->catering_per_head ?? 1500)) : 0;
+            
+            $total = (float)$hall->base_price + $decorPrice + $cateringPrice;
+            
+            // Advance/Balance logic
+            if ($status == 'completed') {
+                $advance = $total;
+                $balance = 0;
+            } elseif ($status == 'cancelled') {
+                $advance = (float)$total * 0.1; // 10% non-refundable
+                $balance = 0;
+            } else {
+                $advance = (float)$total * (rand(10, 40) / 100);
+                $balance = $total - $advance;
+            }
+
+            $booking = Booking::create([
+                'customer_id' => $customer->id,
+                'hall_id' => $hall->id,
+                'event_type' => $eventTypes[array_rand($eventTypes)],
+                'event_date' => $date->format('Y-m-d'),
+                'guest_count' => $guests,
+                'total_price' => $total,
+                'advance_paid' => $advance,
+                'status' => $status,
+                'decoration_package' => $package,
+                'has_catering' => $hasCatering,
+                'has_lighting' => true,
+                'theme_name' => 'Premium Theme',
+                'time_duration' => $durations[array_rand($durations)],
+                'discount_amount' => (rand(1, 5) == 1) ? rand(5000, 20000) : 0,
+                'remaining_balance' => $balance,
+            ]);
+
+            // Seed Payments
+            if ($advance > 0) {
+                Payment::create([
+                    'booking_id' => $booking->id,
+                    'amount' => $advance,
+                    'payment_method' => ['Cash', 'Bank Transfer', 'JazzCash', 'Easypaisa'][rand(0, 3)],
+                    'type' => 'advance',
+                    'status' => 'completed',
+                    'created_at' => $date->copy()->subDays(rand(10, 30)), // Paid before event
+                ]);
+            }
+
+            if ($status == 'completed' && $balance > 0) {
+                Payment::create([
+                    'booking_id' => $booking->id,
+                    'amount' => $balance,
+                    'payment_method' => ['Cash', 'Bank Transfer'][rand(0, 1)],
+                    'type' => 'remaining',
+                    'status' => 'completed',
+                    'created_at' => $date, // Paid on event day
+                ]);
+            }
         }
     }
+
 }

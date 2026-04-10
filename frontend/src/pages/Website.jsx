@@ -41,10 +41,11 @@ const Website = () => {
   const [guestCount, setGuestCount] = useState(250);
   const [eventType, setEventType] = useState('Wedding');
   const [selectedPackage, setSelectedPackage] = useState('Silver');
-  const [addons, setAddons] = useState({ catering: true, lighting: true });
+  const [addons, setAddons] = useState({ catering: true, lighting: true, photography: false, airConditioning: false });
+  const [menuTier, setMenuTier] = useState('Standard');
   const [selectedTheme, setSelectedTheme] = useState('Barat');
   const [eventDate, setEventDate] = useState('');
-  const [timeDuration, setTimeDuration] = useState('Evening');
+  const [timeSlot, setTimeSlot] = useState('Evening');
 
   // Customer State
   const [customerInfo, setCustomerInfo] = useState({ name: '', phone: '', cnic: '' });
@@ -55,8 +56,16 @@ const Website = () => {
   }, []);
 
   const filteredHalls = selectedCity === 'all' ? halls : halls.filter(h => h.city === selectedCity);
-  const mapCenter = selectedCity === 'Kohat' ? [33.587, 71.443] : selectedCity === 'Peshawar' ? [34.012, 71.578] : [33.8, 71.51];
-  const mapZoom = selectedCity === 'all' ? 9 : 13;
+  const mapCenter = useMemo(() => {
+    switch(selectedCity) {
+      case 'Islamabad': return [33.684, 73.047];
+      case 'Lahore': return [31.520, 74.358];
+      case 'Peshawar': return [34.012, 71.578];
+      default: return [33.8, 71.51];
+    }
+  }, [selectedCity]);
+
+  const mapZoom = selectedCity === 'all' ? 7 : 12;
 
   const themes = [
     { name: 'Mehndi', color: 'bg-amber-100', accent: 'text-amber-600', border: 'border-amber-200', desc: 'Vibrant yellows & traditional decor' },
@@ -253,15 +262,15 @@ const Website = () => {
             <div className="grid grid-cols-3 gap-12">
                 <div className="flex flex-col items-center border-r border-white/10 last:border-0">
                     <span className="text-5xl font-black text-white mb-2">12+</span>
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-[0.3em]">Verified Halls</span>
+                    <span className="text-[10px] font-bold text-emerald-200/80 uppercase tracking-[0.3em]">Verified Halls</span>
                 </div>
                 <div className="flex flex-col items-center border-r border-white/10 last:border-0">
                     <span className="text-5xl font-black text-white mb-2">24/7</span>
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-[0.3em]">Smart Support</span>
+                    <span className="text-[10px] font-bold text-emerald-200/80 uppercase tracking-[0.3em]">Smart Support</span>
                 </div>
                 <div className="flex flex-col items-center border-r border-white/10 last:border-0">
                     <span className="text-5xl font-black text-white mb-2">100%</span>
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-[0.3em]">User Ratings</span>
+                    <span className="text-[10px] font-bold text-emerald-200/80 uppercase tracking-[0.3em]">User Ratings</span>
                 </div>
             </div>
         </div>
@@ -273,76 +282,134 @@ const Website = () => {
           <div className="text-center mb-16">
             <h2 className="text-xs font-bold text-emerald-600 uppercase tracking-[0.4em] mb-4">Smart Planning</h2>
             <h3 className="text-4xl md:text-5xl font-bold font-serif text-slate-800">Dynamic Budget Calculator</h3>
+            <p className="text-slate-500 mt-4 max-w-2xl mx-auto">Get an instant estimate for your event by selecting your preferences. Our smart algorithm calculates costs based on current market rates in KP.</p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div className="bg-slate-50 p-10 rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-100/50">
-                <div className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            <div className="bg-slate-50 p-8 md:p-12 rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-100/50">
+                <div className="space-y-10">
                     <div>
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 block">Select Event Type</label>
-                        <div className="grid grid-cols-3 gap-4">
-                            {['Birthday', 'Wedding', 'Business'].map(type => (
-                                <button key={type} onClick={() => setEventType(type)} className={`py-4 rounded-2xl font-bold transition-all ${eventType === type ? 'bg-emerald-800 text-white shadow-lg' : 'bg-white text-slate-500 border border-slate-200'}`}>
-                                    {type}
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 block">1. Event Type & Time</label>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200">
+                                {['Birthday', 'Wedding', 'Business'].map(type => (
+                                    <button key={type} onClick={() => setEventType(type)} className={`py-2 px-1 rounded-xl font-bold text-[10px] transition-all ${eventType === type ? 'bg-emerald-800 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>
+                                        {type}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200">
+                                {['Morning', 'Evening'].map(slot => (
+                                    <button key={slot} onClick={() => setTimeSlot(slot)} className={`py-2 rounded-xl font-bold text-[10px] transition-all ${timeSlot === slot ? 'bg-amber-500 text-emerald-950 shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>
+                                        {slot}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div className="flex justify-between items-center mb-4">
+                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] block">2. Guest Count</label>
+                            <span className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-black">{guestCount} Guests</span>
+                        </div>
+                        <input type="range" min="100" max="2000" step="50" value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-800" />
+                        <div className="flex justify-between text-[10px] font-bold text-slate-300 mt-2 uppercase tracking-widest">
+                            <span>100</span>
+                            <span>2000 Max</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 block">3. Catering Menu Tier</label>
+                        <div className="grid grid-cols-3 gap-3">
+                            {[
+                                { name: 'Economy', price: 1200, icon: <Layout size={14}/> },
+                                { name: 'Standard', price: 1800, icon: <CheckCircle2 size={14}/> },
+                                { name: 'Premium', price: 2800, icon: <Sparkles size={14}/> }
+                            ].map(tier => (
+                                <button key={tier.name} onClick={() => setMenuTier(tier.name)} className={`p-4 rounded-2.5xl border-2 flex flex-col items-center gap-2 transition-all ${menuTier === tier.name ? 'border-emerald-600 bg-white text-emerald-800 shadow-lg' : 'border-transparent bg-white/50 text-slate-400'}`}>
+                                    {tier.icon}
+                                    <span className="text-xs font-bold">{tier.name}</span>
+                                    <span className="text-[8px] font-bold opacity-60">Rs. {tier.price}/head</span>
                                 </button>
                             ))}
                         </div>
                     </div>
 
                     <div>
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 block">Guest Count: {guestCount}</label>
-                        <input type="range" min="100" max="2000" step="50" value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-800" />
-                        <div className="flex justify-between text-[10px] font-bold text-slate-400 mt-2 uppercase tracking-tighter">
-                            <span>100 Guests</span>
-                            <span>2000 Guests</span>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-6">
-                        <div onClick={() => setAddons(prev => ({...prev, catering: !prev.catering}))} className={`p-5 rounded-2xl border-2 cursor-pointer transition-all ${addons.catering ? 'border-emerald-600 bg-emerald-50' : 'border-slate-100 bg-white'}`}>
-                            <Heart className={addons.catering ? 'text-emerald-600' : 'text-slate-300'} />
-                            <p className="font-bold mt-2 text-sm text-slate-800">Premium Catering</p>
-                            <p className="text-[10px] text-slate-400 mt-1 uppercase">Recommended</p>
-                        </div>
-                        <div onClick={() => setAddons(prev => ({...prev, lighting: !prev.lighting}))} className={`p-5 rounded-2xl border-2 cursor-pointer transition-all ${addons.lighting ? 'border-emerald-600 bg-emerald-50' : 'border-slate-100 bg-white'}`}>
-                            <Zap className={addons.lighting ? 'text-emerald-600' : 'text-slate-300'} />
-                            <p className="font-bold mt-2 text-sm text-slate-800">Effects Lighting</p>
-                            <p className="text-[10px] text-slate-400 mt-1 uppercase">Recommended</p>
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 block">4. Premium Experience Add-ons</label>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            {[
+                                { id: 'catering', label: 'Catering', icon: <Heart size={16}/> },
+                                { id: 'lighting', label: 'Lighting', icon: <Zap size={16}/> },
+                                { id: 'photography', label: 'Photo/Video', icon: <Camera size={16}/> },
+                                { id: 'airConditioning', label: 'AC/Heat', icon: <Palette size={16}/> }
+                            ].map(addon => (
+                                <div key={addon.id} onClick={() => setAddons(p => ({...p, [addon.id]: !p[addon.id]}))} className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col items-center gap-2 text-center ${addons[addon.id] ? 'border-emerald-600 bg-emerald-50 text-emerald-700' : 'border-white bg-white/40 text-slate-300 hover:border-slate-200'}`}>
+                                    {addon.icon}
+                                    <span className="text-[10px] font-bold">{addon.label}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="bg-emerald-900 p-12 rounded-[3.5rem] text-white shadow-2xl relative overflow-hidden h-full flex flex-col justify-between">
-                <div className="absolute top-0 right-0 p-8 opacity-10">
-                    <Calculator size={120} />
+            <div className="bg-emerald-950 p-8 md:p-12 rounded-[3.5rem] text-white shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                <div className="absolute top-0 right-0 p-8 opacity-5">
+                    <Calculator size={200} />
                 </div>
-                <div>
-                    <h4 className="text-xl font-medium text-emerald-300 mb-2">Estimated Package Total</h4>
-                    <p className="text-xs text-emerald-400 tracking-widest uppercase mb-8">Generated based on average KP hall prices</p>
+                
+                <div className="relative z-10">
+                    <h4 className="text-2xl font-serif font-bold text-amber-400 mb-2">Estimated Total</h4>
+                    <p className="text-[10px] text-emerald-400/60 tracking-[0.2em] uppercase mb-10">Calculated for {eventType} in {timeSlot}</p>
                     
-                    <div className="space-y-6">
-                        <div className="flex justify-between items-center pb-4 border-b border-white/10">
-                            <span className="text-emerald-100/60 font-medium">Base Hall Price</span>
-                            <span className="font-bold">Rs. 150,000+</span>
+                    <div className="space-y-5">
+                        <div className="flex justify-between items-center py-3 border-b border-white/5">
+                            <span className="text-emerald-100/40 text-sm font-medium">Average Base Hall</span>
+                            <span className="font-bold text-emerald-50">Rs. {timeSlot === 'Morning' ? '120,000' : '180,000'}</span>
                         </div>
-                        <div className="flex justify-between items-center pb-4 border-b border-white/10">
-                            <span className="text-emerald-100/60 font-medium">Catering ({guestCount} Guests)</span>
-                            <span className="font-bold">Rs. {(guestCount * 1500).toLocaleString()}+</span>
+                        <div className="flex justify-between items-center py-3 border-b border-white/5">
+                            <span className="text-emerald-100/40 text-sm font-medium">
+                                {menuTier} Menu ({guestCount} Guests)
+                            </span>
+                            <span className="font-bold text-emerald-50">
+                                Rs. {(guestCount * (menuTier === 'Economy' ? 1200 : menuTier === 'Standard' ? 1800 : 2800)).toLocaleString()}
+                            </span>
                         </div>
-                        <div className="flex justify-between items-center pb-4 border-b border-white/10">
-                            <span className="text-emerald-100/60 font-medium">Add-ons (Decor & Light)</span>
-                            <span className="font-bold">Rs. 70,000+</span>
+                        <div className="flex justify-between items-center py-3 border-b border-white/5">
+                            <span className="text-emerald-100/40 text-sm font-medium">Add-ons & Premium Decor</span>
+                            <span className="font-bold text-emerald-50">
+                                Rs. {(
+                                    (addons.lighting ? 30000 : 0) + 
+                                    (addons.photography ? 50000 : 0) + 
+                                    (addons.airConditioning ? 40000 : 0) + 
+                                    (eventType === 'Wedding' ? 80000 : 40000)
+                                ).toLocaleString()}
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-12 text-center">
-                    <p className="text-5xl font-black mb-4">Rs. {(150000 + (guestCount * 1500) + 70000).toLocaleString()}</p>
-                    <p className="text-xs text-emerald-400 uppercase tracking-[0.3em]">Total Estimated Cost</p>
-                    <a href="#halls" className="block w-full mt-10 py-5 bg-amber-500 text-emerald-950 rounded-[2rem] font-bold text-lg hover:bg-amber-400 transition-all">
-                        Find Best Hall for this Budget
+                <div className="mt-12 text-center relative z-10">
+                    <div className="inline-block bg-emerald-900/50 backdrop-blur-md px-8 py-4 rounded-3xl border border-white/10 mb-8">
+                        <p className="text-xs text-amber-500 uppercase tracking-widest font-black mb-1">Total Budget</p>
+                        <p className="text-5xl md:text-6xl font-black text-white">
+                            Rs. {(
+                                (timeSlot === 'Morning' ? 120000 : 180000) + 
+                                (guestCount * (menuTier === 'Economy' ? 1200 : menuTier === 'Standard' ? 1800 : 2800)) + 
+                                (addons.lighting ? 30000 : 0) + 
+                                (addons.photography ? 50000 : 0) + 
+                                (addons.airConditioning ? 40000 : 0) + 
+                                (eventType === 'Wedding' ? 80000 : 40000)
+                            ).toLocaleString()}
+                        </p>
+                    </div>
+                    <a href="#halls" className="block w-full py-6 bg-amber-500 text-emerald-950 rounded-[2rem] font-black text-lg hover:bg-amber-400 transition-all shadow-xl shadow-amber-500/20 active:scale-95">
+                        Explore Matching Halls
                     </a>
+                    <p className="text-[9px] text-emerald-100/30 mt-6 uppercase tracking-widest font-bold">Prices vary by specific hall selection and location</p>
                 </div>
             </div>
           </div>
@@ -399,9 +466,9 @@ const Website = () => {
               <p className="text-xs font-bold text-amber-600 uppercase tracking-[0.25em] mb-4">Curated Venues</p>
               <h2 className="text-4xl md:text-5xl font-bold text-slate-800 font-serif">Explore the Collection</h2>
             </div>
-            <div className="flex bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200">
-              {['all', 'Peshawar', 'Kohat'].map(city => (
-                <button key={city} onClick={() => setSelectedCity(city)} className={`px-8 py-3 rounded-xl text-sm font-bold transition-all ${selectedCity === city ? 'bg-emerald-800 text-white shadow-lg' : 'text-slate-500 hover:text-slate-700'}`}>
+            <div className="flex bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200 overflow-x-auto no-scrollbar">
+              {['all', 'Peshawar', 'Islamabad', 'Lahore'].map(city => (
+                <button key={city} onClick={() => setSelectedCity(city)} className={`px-8 py-3 rounded-xl text-sm font-bold transition-all whitespace-nowrap ${selectedCity === city ? 'bg-emerald-800 text-white shadow-lg' : 'text-slate-500 hover:text-slate-700'}`}>
                   {city === 'all' ? 'All' : city}
                 </button>
               ))}
@@ -448,6 +515,52 @@ const Website = () => {
                       <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Base Pkg</p>
                     </div>
                   </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials / Feedback Section */}
+      <section className="py-24 bg-slate-50 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-100/50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-8 text-center md:text-left">
+            <div>
+              <h3 className="text-xs font-bold text-emerald-600 uppercase tracking-[0.4em] mb-4">Feedback</h3>
+              <h2 className="text-4xl md:text-5xl font-bold font-serif text-slate-800">What Our Clients Say</h2>
+            </div>
+            <div className="flex items-center gap-4 bg-white p-6 rounded-3xl shadow-lg border border-slate-100">
+               <div className="flex -space-x-3">
+                  {[1,2,3,4].map(i => <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-200 overflow-hidden"><img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i}`} alt="user"/></div>)}
+               </div>
+               <div>
+                  <p className="text-sm font-bold text-slate-800">500+ Happy Customers</p>
+                  <div className="flex text-amber-500"><Star size={10} fill="currentColor"/><Star size={10} fill="currentColor"/><Star size={10} fill="currentColor"/><Star size={10} fill="currentColor"/><Star size={10} fill="currentColor"/></div>
+               </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { name: 'Sameer Jamil', role: 'Groom', text: 'EventAura made my wedding planning so seamless. The budget calculator was spot on and the venue was exactly as described.', rating: 5 },
+              { name: 'Ayesha Khan', role: 'Event Manager', text: 'As a professional, I find their dashboard incredibly useful. Real-time availability saves me hours of phone calls.', rating: 5 },
+              { name: 'Dr. Rizwan', role: 'Father of Bride', text: 'Highly recommend! The transparency in pricing and the virtual gallery helped us choose the perfect hall from Kohat.', rating: 4 }
+            ].map((f, i) => (
+              <motion.div key={i} whileHover={{ y: -10 }} className="p-10 rounded-[3rem] bg-white shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-between">
+                <div>
+                   <div className="flex gap-1 mb-6">
+                      {[...Array(f.rating)].map((_, j) => <Star key={j} size={14} className="text-amber-500" fill="currentColor" />)}
+                   </div>
+                   <p className="text-slate-600 leading-relaxed italic mb-8">"{f.text}"</p>
+                </div>
+                <div className="flex items-center gap-4">
+                   <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center font-bold text-emerald-700">{f.name[0]}</div>
+                   <div>
+                      <p className="font-bold text-slate-800 text-sm">{f.name}</p>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{f.role}</p>
+                   </div>
                 </div>
               </motion.div>
             ))}

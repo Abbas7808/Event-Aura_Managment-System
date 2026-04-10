@@ -36,14 +36,20 @@ const StatCard = ({ title, value, icon, color, trend }) => (
 const Dashboard = () => {
   const [stats, setStats] = useState(null);
   const [bookings, setBookings] = useState([]);
+  const [revenueData, setRevenueData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [sRes, bRes] = await Promise.all([dashboardService.getStats(), bookingService.getAll()]);
+        const [sRes, bRes, rRes] = await Promise.all([
+          dashboardService.getStats(), 
+          bookingService.getAll(),
+          dashboardService.getRevenue()
+        ]);
         setStats(sRes.data);
         setBookings(bRes.data);
+        setRevenueData(rRes.data);
       } catch (e) { console.error(e); }
       setLoading(false);
     };
@@ -92,7 +98,7 @@ const Dashboard = () => {
           </div>
           <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={data}>
+              <AreaChart data={revenueData}>
                 <defs>
                   <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#064e3b" stopOpacity={0.1}/>

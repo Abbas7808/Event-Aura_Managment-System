@@ -74,13 +74,39 @@ const Settings = () => {
             </div>
           </div>
 
+          <div className="premium-card p-8">
+            <h3 className="font-bold text-lg text-slate-800 mb-6 border-b border-slate-50 pb-4">Booking & Financial Policies</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Default Tax Rate (%)</label>
+                <input type="number" defaultValue="17" className="w-full bg-slate-50 border border-slate-100 rounded-lg px-4 py-2 text-sm" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Adv. Payment (%)</label>
+                <input type="number" defaultValue="25" className="w-full bg-slate-50 border border-slate-100 rounded-lg px-4 py-2 text-sm" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Cancellation Grace (Days)</label>
+                <input type="number" defaultValue="7" className="w-full bg-slate-50 border border-slate-100 rounded-lg px-4 py-2 text-sm" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Service Fee Tier</label>
+                <select className="w-full bg-slate-50 border border-slate-100 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-primary/10 outline-none">
+                  <option>Standard (Flat)</option>
+                  <option>Percentage based</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
            <div className="premium-card p-8">
-            <h3 className="font-bold text-lg text-slate-800 mb-6 border-b border-slate-50 pb-4">Notification Preferences</h3>
+            <h3 className="font-bold text-lg text-slate-800 mb-6 border-b border-slate-50 pb-4">Social & Notifications</h3>
             <div className="space-y-4">
                {[
                  { label: 'Booking Confirmation SMS', desc: 'Send automated SMS to clients after booking', checked: true },
                  { label: 'Payment Reminder WhatsApp', desc: 'Notify clients about remaining balances via WhatsApp', checked: true },
-                 { label: 'Owner Daily Digest', desc: 'Receive a summary of daily bookings via email', checked: false },
+                 { label: 'Email Daily Digest', desc: 'Receive a summary of daily bookings via email', checked: false },
+                 { label: 'Auto-Generate PDF Receipt', desc: 'Instantly create invoice after payment', checked: true },
                ].map((pref, i) => (
                  <div key={i} className="flex items-center justify-between">
                    <div>

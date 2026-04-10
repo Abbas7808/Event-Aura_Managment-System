@@ -54,6 +54,8 @@ export const customerService = {
 
 export const dashboardService = {
     getStats: () => api.get('/dashboard/stats'),
+    getRevenue: () => api.get('/dashboard/revenue'),
+    getReports: () => api.get('/dashboard/reports'),
 };
 
 export default api;

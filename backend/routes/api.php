@@ -49,9 +49,59 @@ Route::get('/dashboard/stats', function () {
     $totalCustomers = \App\Models\Customer::count();
 
     return response()->json([
-        'totalRevenue' => $totalRevenue,
+        'totalRevenue' => (float)$totalRevenue,
         'totalHalls' => $totalHalls,
         'activeBookings' => $activeBookings,
         'totalCustomers' => $totalCustomers,
+    ]);
+});
+
+Route::get('/dashboard/revenue', function () {
+    $months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    $data = [];
+    
+    $currentYear = date('Y');
+    
+    foreach ($months as $index => $month) {
+        $revenue = \App\Models\Payment::where('status', 'completed')
+            ->whereYear('created_at', $currentYear)
+            ->whereMonth('created_at', $index + 1)
+            ->sum('amount');
+            
+        $data[] = [
+            'name' => $month,
+            'revenue' => (float)$revenue
+        ];
+    }
+    
+    return response()->json($data);
+});
+
+Route::get('/dashboard/reports', function () {
+    $eventDistribution = \App\Models\Booking::select('event_type as name', \DB::raw('count(*) as value'))
+        ->groupBy('event_type')
+        ->get()
+        ->map(function($item) {
+            $colors = [
+                'Mehndi' => '#d4af37',
+                'Barat' => '#064e3b',
+                'Walima' => '#065f46',
+                'Engagement' => '#0f766e',
+                'Nikah' => '#115e59'
+            ];
+            $item->color = $colors[$item->name] ?? '#94a3b8';
+            return $item;
+        });
+
+    $peakHall = \App\Models\Hall::withCount('bookings')
+        ->orderBy('bookings_count', 'desc')
+        ->first();
+
+    $avgGuests = \App\Models\Booking::avg('guest_count');
+
+    return response()->json([
+        'eventDistribution' => $eventDistribution,
+        'peakHall' => $peakHall ? $peakHall->name : 'N/A',
+        'avgGuests' => round($avgGuests),
     ]);
 });
